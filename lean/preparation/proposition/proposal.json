@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge2$ be even and let all block sizes $\\alpha_i$ be positive integers. Then $G$ is connected.",
+      "id": "domain-and-blocks",
+      "lean_fragment": "∀ (m : ℕ), 2 ≤ m → Even m → ∀ (α : Fin m → ℕ), (∀ i, 0 < α i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$T_i=(\\alpha_i-1)c_i+\\sum_{j\\ne i}\\alpha_j r_{\\max(i,j)}.$$",
+      "id": "transmission",
+      "lean_fragment": "((a i : ℚ) - 1) * CGraphDQ.withinDistance i +\n    ∑ j ∈ Finset.range m, if i = j then 0 else (a j : ℚ) * CGraphDQ.crossDistance (max i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equitable quotient $Q_{D^Q}$ of Theorem 10.5 has diagonal entries $T_i+(\\alpha_i-1)c_i$ and off-diagonal entries $\\alpha_j r_{\\max(i,j)}$.",
+      "id": "source-quotient",
+      "lean_fragment": "fun i j => C (if i = j then T i.val + ((a i.val : ℚ) - 1) * CGraphDQ.withinDistance i.val\n    else (a j.val : ℚ) * CGraphDQ.crossDistance (max i.val j.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $b_i=(x-T_i+c_i)/\\alpha_i-c_i$, $d_m=b_m$, and for $i<m$ set $d_i=b_i+b_{i+1}+2r_{i+1}$ and $s_i=-b_{i+1}-r_{i+1}$.",
+      "id": "explicit-weights",
+      "lean_fragment": "(X - C (T i) + C (CGraphDQ.withinDistance i)) * C ((a i : ℚ)⁻¹) -\n    C (CGraphDQ.withinDistance i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The identity is $\\det(xI_m-Q_{D^Q})=(\\prod_i\\alpha_i)W$",
+      "id": "matching-identity",
+      "lean_fragment": "((X : ℚ[X]) • (1 : Matrix (Fin m) (Fin m) ℚ[X]) - CGraphDQ.quotient m a T).det =\n      (∏ i : Fin m, C (α i : ℚ)) * CGraphDQ.matchingSum m d s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $W=K_m$ for $K_0=1$, $K_1=d_1$ and $K_i=d_iK_{i-1}-s_{i-1}^2K_{i-2}$ for $2\\le i\\le m$.",
+      "id": "continuant-identity",
+      "lean_fragment": "CGraphDQ.matchingSum m d s = CGraphDQ.continuant d s m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a0041b97f412941830cb42ece3ea1a8073cc396",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives a polynomial identity for the column-weighted quotient with actual transmissions, using an explicit sum over weighted path matchings and its continuant recurrence for every permitted block vector.",
+      "credit": "Mandal and Manna documented the gap in arXiv:2610.08599v1 §4.4; Manna, Mandal and Tura explicitly asked the determinant question in arXiv:2611.06981v1 Problem 14.6. The proposed explicit identities come from trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c, MandalMannaDQQuotientDeterminant.result. Wider publication priority remains unverified.",
+      "motivation": "The source factors the characteristic polynomial of the distance signless Laplacian into local block factors and the quotient determinant. Evaluating the latter in the block sizes completes the characteristic polynomial.",
+      "statement": "Let $G=C(\\alpha_1,\\ldots,\\alpha_m)$ be a C-graph. Start with the edgeless graph on $\\alpha_1$ vertices and, at each step $i\\ge2$, take the complement of the disjoint union of the preceding graph and the clique $K_{\\alpha_i}$. Let $m\\ge2$ be even and let all block sizes $\\alpha_i$ be positive integers. Then $G$ is connected.\n\nThe distance signless Laplacian is $D^Q(G)=\\operatorname{diag}(\\operatorname{Tr})+D(G)$, where $D(G)$ is the distance matrix and $\\operatorname{Tr}(v)$ is the sum of the distances from $v$. Index the blocks by $1,\\ldots,m$. Set $c_i=1$ for odd $i$ and $c_i=2$ for even $i$, and write $r_i=3-c_i$. The common transmission in block $i$ is\n$$T_i=(\\alpha_i-1)c_i+\\sum_{j\\ne i}\\alpha_j r_{\\max(i,j)}.$$\nThe equitable quotient $Q_{D^Q}$ of Theorem 10.5 has diagonal entries $T_i+(\\alpha_i-1)c_i$ and off-diagonal entries $\\alpha_j r_{\\max(i,j)}$.\n\nGive a closed form for $\\det(xI_m-Q_{D^Q})$. The Lean target states the weighted path-matching formula and its continuant form. Put $b_i=(x-T_i+c_i)/\\alpha_i-c_i$, $d_m=b_m$, and for $i<m$ set $d_i=b_i+b_{i+1}+2r_{i+1}$ and $s_i=-b_{i+1}-r_{i+1}$. With $M$ ranging over all matchings of the path on $1,\\ldots,m$ and $V(M)$ the vertices covered by $M$, put\n$$W=\\sum_M\\prod_{\\{i,i+1\\}\\in M}(-s_i^2)\\prod_{j\\notin V(M)}d_j.$$\nThe identity is $\\det(xI_m-Q_{D^Q})=(\\prod_i\\alpha_i)W$, with $W=K_m$ for $K_0=1$, $K_1=d_1$ and $K_i=d_iK_{i-1}-s_{i-1}^2K_{i-2}$ for $2\\le i\\le m$.",
+      "title": "Closed form for the distance signless Laplacian quotient determinant of a C-graph"
+    },
+    "zh": {
+      "contribution": "冻结目标在有理系数多项式环中，对任意允许的块大小向量，证明按列块大小加权且使用实际传输度的商矩阵特征行列式等于块大小乘积与路径匹配加权和的乘积，同时给出同值的递推式。",
+      "credit": "Mandal 与 Manna 在 arXiv:2610.08599v1 第 4.4 节定理 4.6 后明确记载待求公式，Manna、Mandal 与 Tura 在 arXiv:2611.06981v1 开放问题 14.6 中提出行列式子问。闭式及形式化解答归功于 trureturing 固定提交 5946c2135a8058501e3e5253290a7f766ae1443c 的 MandalMannaDQQuotientDeterminant.result。更广泛的发表优先权待考。",
+      "motivation": "原论文将距离无符号拉普拉斯的特征多项式分解为块内因子和商矩阵行列式。用块大小求出后一因子即可得到完整特征多项式。",
+      "statement": "设 $G=C(\\alpha_1,\\ldots,\\alpha_m)$ 为 C-图。从 $\\alpha_1$ 个顶点的无边图开始，此后在第 $i\\ge2$ 步取前一步的图与完全图 $K_{\\alpha_i}$ 的不交并，再取补图。设块数 $m\\ge2$ 为偶数，且每个块大小 $\\alpha_i$ 均为正整数。此时 $G$ 连通。\n\n距离无符号拉普拉斯矩阵为 $D^Q(G)=\\operatorname{diag}(\\operatorname{Tr})+D(G)$，其中 $D(G)$ 是距离矩阵，$\\operatorname{Tr}(v)$ 是顶点 $v$ 到各顶点的距离之和。块按 $1,\\ldots,m$ 编号。令奇数位置的 $c_i=1$、偶数位置的 $c_i=2$，并记 $r_i=3-c_i$。第 $i$ 块各顶点的共同传输度为\n$$T_i=(\\alpha_i-1)c_i+\\sum_{j\\ne i}\\alpha_j r_{\\max(i,j)}.$$\n定理 10.5 的等价划分商矩阵 $Q_{D^Q}$ 的对角元为 $T_i+(\\alpha_i-1)c_i$，非对角元为 $\\alpha_j r_{\\max(i,j)}$。\n\n求 $\\det(xI_m-Q_{D^Q})$ 的闭式。Lean 目标给出路径匹配加权和及其递推形式。令 $b_i=(x-T_i+c_i)/\\alpha_i-c_i$、$d_m=b_m$，并对 $i<m$ 令 $d_i=b_i+b_{i+1}+2r_{i+1}$、$s_i=-b_{i+1}-r_{i+1}$。令 $M$ 遍历顶点 $1,\\ldots,m$ 组成的路径上的全部匹配，$V(M)$ 为 $M$ 覆盖的顶点集合，记\n$$W=\\sum_M\\prod_{\\{i,i+1\\}\\in M}(-s_i^2)\\prod_{j\\notin V(M)}d_j.$$\n待证恒等式为 $\\det(xI_m-Q_{D^Q})=(\\prod_i\\alpha_i)W$ 且 $W=K_m$，其中 $K_0=1$、$K_1=d_1$，且对 $2\\le i\\le m$ 有 $K_i=d_iK_{i-1}-s_{i-1}^2K_{i-2}$。",
+      "title": "C-图的距离无符号拉普拉斯商矩阵特征行列式闭式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-010602-C97A-CGraphDistanceSignlessLaplacianQuotientDeterminant",
+  "review_scope": {
+    "boundary_cases": "m=2 admits unequal block sizes and singletons; the empty matching and the single edge give d₁d₂−s₁². The final diagonal has no next block. The recurrence starts at sizes 0 and 1.",
+    "correspondence": {
+      "conclusion": "The determinant equals the block-size product times the weighted matching sum, and the same sum equals the continuant. This evaluates the full quotient determinant in the original domain.",
+      "correspondence": "The frozen English and Chinese text match the source construction, transmissions, quotient and closed-form formulas. The source-equivalence is mathematical via the stated quotient theorem. The proof adapter proves the frozen explicit-entry model by definitional equalities and the pinned upstream theorem.",
+      "definitions": "The graph construction and block distances yield T_i and Q entries; the Lean target encodes those entries directly, with zero-based parity and polynomial constants. Normalization, adjacent differences, matching weights and continuant are the explicit proposed closed form.",
+      "hypotheses": "Every even integer m ≥ 2 and every vector α : Fin m → ℕ with all entries positive. The indeterminate X in ℚ[X] represents arbitrary x as a polynomial identity.",
+      "reviewer": "site-review-j1xtqkkPC9JeRezZjxdYaO4EqjVKjAlTtetbUa0tRIU",
+      "scope": "The determinant clause of 14.6 alone is registered with its earlier equivalent gap. The spectral-bound, multiplicity, and ordinary distance clauses are separately scoped. The original versions leave this determinant open. The later formal solution receives separate credit.",
+      "source_statement": "Open Problem 14.6 in arXiv:2611.06981v1 p. 23 asks to give a closed form for det(xI−Q_DQ), the quotient in Theorem 10.5. Original §4.4 of arXiv:2610.08599v1 explicitly leaves that expansion open."
+    },
+    "dependencies": "arXiv:2611.06981v1 Definition 2.3, Proposition 10.4, Theorem 10.5 and Open Problem 14.6, with arXiv:2610.08599v1 Theorem 4.3 and §4.4 after Theorem 4.6; frozen polynomial/matrix model in Mathlib.",
+    "domains": "Every even integer m ≥ 2 and every vector α : Fin m → ℕ with all entries positive. The indeterminate X in ℚ[X] represents arbitrary x as a polynomial identity.",
+    "nonvacuity": "The graph construction always produces a connected graph for the stated domain: the last even block joins all earlier vertices. In particular α=(1,1) gives K₂ and α=(2,3) gives an unequal-block quotient.",
+    "preparer": "site-publication-4a0041b97f412941830cb42ece3ea1a8073cc396",
+    "reviewer": "site-review-j1xtqkkPC9JeRezZjxdYaO4EqjVKjAlTtetbUa0tRIU",
+    "source_sha256": "572510cc266acd72b0abce9715b57eb26d70e512cb6ba6d11baee402c1b8230d",
+    "target_digest": "bc53d985b78481daf00d4645c0e8ef20c03c1fa05bbc4f6f81584508f4856db9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "arXiv:2611.06981v1, Open Problem 14.6, determinant clause, p. 23",
+    "path": "README.md",
+    "prior_credit": "Mandal and Manna gave the equitable quotient and the local-factor decomposition in Theorems 4.3 and 4.6 of arXiv:2610.08599v1. The trureturing declaration MandalMannaDQQuotientDeterminant.result at 5946c2135a8058501e3e5253290a7f766ae1443c proves the weighted matching sum and continuant identities for all block vectors in the determinant clause.",
+    "revision": "4a0041b97f412941830cb42ece3ea1a8073cc396",
+    "sha256": "572510cc266acd72b0abce9715b57eb26d70e512cb6ba6d11baee402c1b8230d"
+  },
+  "source_digest": "572510cc266acd72b0abce9715b57eb26d70e512cb6ba6d11baee402c1b8230d",
+  "sources": {
+    "README.md": {
+      "sha256": "572510cc266acd72b0abce9715b57eb26d70e512cb6ba6d11baee402c1b8230d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe quotient entries come from Manna–Mandal–Tura, arXiv:2611.06981v1,\nTheorem 10.5, and Mandal–Manna, arXiv:2610.08599v1, Theorem 4.3.\nThe matching and continuant formulas are adapted from trureturing (Apache-2.0),\nrevision 5946c2135a8058501e3e5253290a7f766ae1443c.\n-/\n\nopen Polynomial\n\n/-- Extend the block sizes to natural indices. All quotient entries use indices below m. -/\ndef CGraphDQ.blockSize {m : ℕ} (a : Fin m → ℕ) (i : ℕ) : ℕ :=\n  if h : i < m then a ⟨i, h⟩ else 0\n\n/-- The within-block distance, with Lean's zero-based block indices. -/\ndef CGraphDQ.withinDistance (i : ℕ) : ℚ :=\n  if i % 2 = 0 then 1 else 2\n\n/-- The distance from block i to an earlier block. -/\ndef CGraphDQ.crossDistance (i : ℕ) : ℚ :=\n  3 - CGraphDQ.withinDistance i\n\n/-- The actual transmission of a vertex in block i is its distance row sum. -/\ndef CGraphDQ.transmission (m : ℕ) (a : ℕ → ℕ) (i : ℕ) : ℚ :=\n  ((a i : ℚ) - 1) * CGraphDQ.withinDistance i +\n    ∑ j ∈ Finset.range m, if i = j then 0 else (a j : ℚ) * CGraphDQ.crossDistance (max i j)\n\n/-- The equitable quotient of D^Q, with entries lifted to ℚ[X] for xI - Q. -/\nnoncomputable def CGraphDQ.quotient (m : ℕ) (a : ℕ → ℕ) (T : ℕ → ℚ) :\n    Matrix (Fin m) (Fin m) ℚ[X] :=\n  fun i j => C (if i = j then T i.val + ((a i.val : ℚ) - 1) * CGraphDQ.withinDistance i.val\n    else (a j.val : ℚ) * CGraphDQ.crossDistance (max i.val j.val))\n\n/-- The diagonal of the characteristic matrix after dividing each column by its block size. -/\nnoncomputable def CGraphDQ.normalizedDiagonal (a : ℕ → ℕ) (T : ℕ → ℚ) (i : ℕ) : ℚ[X] :=\n  (X - C (T i) + C (CGraphDQ.withinDistance i)) * C ((a i : ℚ)⁻¹) -\n    C (CGraphDQ.withinDistance i)\n\nnoncomputable def CGraphDQ.diagonalWeight (m : ℕ) (b : ℕ → ℚ[X]) (i : ℕ) : ℚ[X] :=\n  if i + 1 < m then b i + b (i + 1) + 2 * C (CGraphDQ.crossDistance (i + 1)) else b i\n\nnoncomputable def CGraphDQ.edgeWeight (b : ℕ → ℚ[X]) (i : ℕ) : ℚ[X] :=\n  -b (i + 1) - C (CGraphDQ.crossDistance (i + 1))\n\n/-- Two adjacent bits cannot both select an edge. -/\ndef CGraphDQ.noAdjacent : (m : ℕ) → (Fin m → Bool) → Prop\n  | 0, _ => True\n  | 1, _ => True\n  | m + 2, w => (¬ (w 0 ∧ w 1)) ∧ CGraphDQ.noAdjacent (m + 1) (Fin.tail w)\n\n/-- Read the path from right to left. A true bit selects the edge to the next\nvertex in that order. The final bit is false because the final vertex has no next vertex. -/\ndef CGraphDQ.isMatching {m : ℕ} (w : Fin m → Bool) : Prop :=\n  CGraphDQ.noAdjacent m w ∧ ∀ i : Fin m, i.val + 1 = m → w i = false\n\n/-- Each selected edge contributes -s² and each uncovered vertex contributes d. -/\nnoncomputable def CGraphDQ.matchingWeight {m : ℕ} (d s : ℕ → ℚ[X])\n    (w : Fin m → Bool) : ℚ[X] :=\n  (∏ i : Fin m, if w i then -(s (m - 2 - i.val)) ^ 2 else 1) *\n    (∏ i : Fin m,\n      if w i || (if h : 0 < i.val then w ⟨i.val - 1, by omega⟩ else false)\n      then 1 else d (m - 1 - i.val))\n\nopen Classical in\nnoncomputable def CGraphDQ.matchingSum (m : ℕ) (d s : ℕ → ℚ[X]) : ℚ[X] :=\n  ∑ w ∈ Finset.univ.filter (CGraphDQ.isMatching (m := m)), CGraphDQ.matchingWeight d s w\n\nnoncomputable def CGraphDQ.continuant (d s : ℕ → ℚ[X]) : ℕ → ℚ[X]\n  | 0 => 1\n  | 1 => d 0\n  | m + 2 => d (m + 1) * CGraphDQ.continuant d s (m + 1) - s m ^ 2 * CGraphDQ.continuant d s m\n\n/-- Open Problem 14.6, determinant clause. Both formulas hold as identities in ℚ[X]. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ), 2 ≤ m → Even m → ∀ (α : Fin m → ℕ), (∀ i, 0 < α i) →\n    let a := CGraphDQ.blockSize α\n    let T := CGraphDQ.transmission m a\n    let b := CGraphDQ.normalizedDiagonal a T\n    let d := CGraphDQ.diagonalWeight m b\n    let s := CGraphDQ.edgeWeight b\n    ((X : ℚ[X]) • (1 : Matrix (Fin m) (Fin m) ℚ[X]) - CGraphDQ.quotient m a T).det =\n      (∏ i : Fin m, C (α i : ℚ)) * CGraphDQ.matchingSum m d s ∧\n    CGraphDQ.matchingSum m d s = CGraphDQ.continuant d s m\n",
+    "state": "preparing",
+    "target_digest": "bc53d985b78481daf00d4645c0e8ef20c03c1fa05bbc4f6f81584508f4856db9"
+  },
+  "target_id": "proposition"
+}

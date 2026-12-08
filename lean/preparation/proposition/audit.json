@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=2 admits unequal block sizes and singletons; the empty matching and the single edge give d₁d₂−s₁². The final diagonal has no next block. The recurrence starts at sizes 0 and 1.",
+      "clause": "domain-and-blocks",
+      "conclusion": "Quantifies every block vector in the determinant clause without restricting sizes to be distinct or imposing regularity.",
+      "definitions": "The source recursive complement construction on positive blocks gives cliques at odd one-based positions and independent sets at even positions. Lean uses zero-based Fin m and uses the source quotient entries as its model.",
+      "dependencies": "arXiv:2611.06981v1 Definition 2.3, Proposition 10.4, Theorem 10.5 and Open Problem 14.6, with arXiv:2610.08599v1 Theorem 4.3 and §4.4 after Theorem 4.6; frozen polynomial/matrix model in Mathlib.",
+      "hypotheses": "All block sizes are positive, with even block count at least two, exactly the connected C-graph setting in Definition 2.3 and Theorem 10.5.",
+      "nonvacuity": "The graph construction always produces a connected graph for the stated domain: the last even block joins all earlier vertices. In particular α=(1,1) gives K₂ and α=(2,3) gives an unequal-block quotient.",
+      "quantifiers": "Every even integer m ≥ 2 and every vector α : Fin m → ℕ with all entries positive. The indeterminate X in ℚ[X] represents arbitrary x as a polynomial identity.",
+      "scope_and_credit": "Mandal and Manna documented the gap in arXiv:2610.08599v1 §4.4; Manna, Mandal and Tura explicitly asked the determinant question in arXiv:2611.06981v1 Problem 14.6. The proposed explicit identities come from trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c, MandalMannaDQQuotientDeterminant.result. Wider publication priority remains unverified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α_i=1 eliminates the within-block term, and the current block is excluded from the cross-block sum.",
+      "clause": "transmission",
+      "conclusion": "The transmission is the distance row sum including all other vertices in the current block, plus every vertex in different blocks with the correct distance.",
+      "definitions": "Within a block all distinct vertices have distance 1 for odd position and 2 for even. Across blocks distance is 1 if the later block is even, 2 if odd. The final join guarantees distance at most 2. Finset.range sums every block exactly once and excludes the current block.",
+      "dependencies": "arXiv:2611.06981v1 Definition 2.3, Proposition 10.4, Theorem 10.5 and Open Problem 14.6, with arXiv:2610.08599v1 Theorem 4.3 and §4.4 after Theorem 4.6; frozen polynomial/matrix model in Mathlib.",
+      "hypotheses": "α_i positive and m even; zero-based parity flips relative to the paper's labels.",
+      "nonvacuity": "The graph construction always produces a connected graph for the stated domain: the last even block joins all earlier vertices. In particular α=(1,1) gives K₂ and α=(2,3) gives an unequal-block quotient.",
+      "quantifiers": "Every even integer m ≥ 2 and every vector α : Fin m → ℕ with all entries positive. The indeterminate X in ℚ[X] represents arbitrary x as a polynomial identity.",
+      "scope_and_credit": "Mandal and Manna documented the gap in arXiv:2610.08599v1 §4.4; Manna, Mandal and Tura explicitly asked the determinant question in arXiv:2611.06981v1 Problem 14.6. The proposed explicit identities come from trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c, MandalMannaDQQuotientDeterminant.result. Wider publication priority remains unverified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C(2,3) gives off-diagonal entries 3 and 2, verifying the nonsymmetric column weights. Equal sizes can produce symmetric quotients.",
+      "clause": "source-quotient",
+      "conclusion": "The characteristic matrix X • I − Q is formed over ℚ[X], where C embeds the source integer/rational entries as constant polynomials.",
+      "definitions": "The matrix is exactly the row-block quotient in original Theorem 4.3 and survey Theorem 10.5. The multiplicity factor is the column size α_j; the diagonal adds the actual transmission to the within-block distance sum.",
+      "dependencies": "arXiv:2611.06981v1 Definition 2.3, Proposition 10.4, Theorem 10.5 and Open Problem 14.6, with arXiv:2610.08599v1 Theorem 4.3 and §4.4 after Theorem 4.6; frozen polynomial/matrix model in Mathlib.",
+      "hypotheses": "All allowed block sizes, including unequal α_i and equal α_i, with transmissions computed from the block model.",
+      "nonvacuity": "The graph construction always produces a connected graph for the stated domain: the last even block joins all earlier vertices. In particular α=(1,1) gives K₂ and α=(2,3) gives an unequal-block quotient.",
+      "quantifiers": "Every even integer m ≥ 2 and every vector α : Fin m → ℕ with all entries positive. The indeterminate X in ℚ[X] represents arbitrary x as a polynomial identity.",
+      "scope_and_credit": "Mandal and Manna documented the gap in arXiv:2610.08599v1 §4.4; Manna, Mandal and Tura explicitly asked the determinant question in arXiv:2611.06981v1 Problem 14.6. The proposed explicit identities come from trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c, MandalMannaDQQuotientDeterminant.result. Wider publication priority remains unverified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last diagonal d_m=b_m is separate, and s_i is only used for edges i<m.",
+      "clause": "explicit-weights",
+      "conclusion": "The explicit weights give a tridiagonal determinant and determinant multiplier ∏α_i. The source question is answered by the identities below.",
+      "definitions": "Column scaling by 1/α_j leaves a symmetric dense matrix with off-diagonal −r_max(i,j). Congruence by the unit upper triangular adjacent-difference matrix and its transpose produces diagonalWeight and edgeWeight as in the manuscript. The last row and column are retained.",
+      "dependencies": "arXiv:2611.06981v1 Definition 2.3, Proposition 10.4, Theorem 10.5 and Open Problem 14.6, with arXiv:2610.08599v1 Theorem 4.3 and §4.4 after Theorem 4.6; frozen polynomial/matrix model in Mathlib.",
+      "hypotheses": "Nonzero α_i from positivity permits column scaling. All computations are in ℚ[X].",
+      "nonvacuity": "The graph construction always produces a connected graph for the stated domain: the last even block joins all earlier vertices. In particular α=(1,1) gives K₂ and α=(2,3) gives an unequal-block quotient.",
+      "quantifiers": "Every even integer m ≥ 2 and every vector α : Fin m → ℕ with all entries positive. The indeterminate X in ℚ[X] represents arbitrary x as a polynomial identity.",
+      "scope_and_credit": "Mandal and Manna documented the gap in arXiv:2610.08599v1 §4.4; Manna, Mandal and Tura explicitly asked the determinant question in arXiv:2611.06981v1 Problem 14.6. The proposed explicit identities come from trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c, MandalMannaDQQuotientDeterminant.result. Wider publication priority remains unverified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matching is included. For m=2 there are exactly two matchings, and with α=(2,3) the determinant is X²−15X+44.",
+      "clause": "matching-identity",
+      "conclusion": "The explicit finite weighted matching sum is the desired closed form, including the product of all block sizes from the column normalization.",
+      "definitions": "isMatching encodes path matchings by reverse-order bits with no adjacent true bits and false terminal bit. A selected bit maps to edge index m−2−i, receiving −s². A vertex at index m−1−i is uncovered exactly when its bit and previous bit are false, so its factor is d. Finset.univ.filter enumerates every matching once.",
+      "dependencies": "arXiv:2611.06981v1 Definition 2.3, Proposition 10.4, Theorem 10.5 and Open Problem 14.6, with arXiv:2610.08599v1 Theorem 4.3 and §4.4 after Theorem 4.6; frozen polynomial/matrix model in Mathlib.",
+      "hypotheses": "Every valid path matching and every block vector in the domain, with weights obtained as above.",
+      "nonvacuity": "The graph construction always produces a connected graph for the stated domain: the last even block joins all earlier vertices. In particular α=(1,1) gives K₂ and α=(2,3) gives an unequal-block quotient.",
+      "quantifiers": "Every even integer m ≥ 2 and every vector α : Fin m → ℕ with all entries positive. The indeterminate X in ℚ[X] represents arbitrary x as a polynomial identity.",
+      "scope_and_credit": "Mandal and Manna documented the gap in arXiv:2610.08599v1 §4.4; Manna, Mandal and Tura explicitly asked the determinant question in arXiv:2611.06981v1 Problem 14.6. The proposed explicit identities come from trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c, MandalMannaDQQuotientDeterminant.result. Wider publication priority remains unverified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base sizes 0 and 1 serve the m≥2 recurrence; no spurious terminal edge is present.",
+      "clause": "continuant-identity",
+      "conclusion": "The matching sum equals its scalar recurrence for all m, hence both formulas solve the determinant question. Independent kernel compilation confirms the exact conjunction.",
+      "definitions": "continuant has base 0 ↦ 1 and 1 ↦ d 0; at m+2 the recurrence is d(m+1)K(m+1)−s(m)²K(m), matching the one-based prefix recurrence. A last-vertex conditioning splits all matchings into uncovered and paired-to-predecessor cases.",
+      "dependencies": "arXiv:2611.06981v1 Definition 2.3, Proposition 10.4, Theorem 10.5 and Open Problem 14.6, with arXiv:2610.08599v1 Theorem 4.3 and §4.4 after Theorem 4.6; frozen polynomial/matrix model in Mathlib.",
+      "hypotheses": "All prefixes use the same weights d,s from the original full m-block vector.",
+      "nonvacuity": "The graph construction always produces a connected graph for the stated domain: the last even block joins all earlier vertices. In particular α=(1,1) gives K₂ and α=(2,3) gives an unequal-block quotient.",
+      "quantifiers": "Every even integer m ≥ 2 and every vector α : Fin m → ℕ with all entries positive. The indeterminate X in ℚ[X] represents arbitrary x as a polynomial identity.",
+      "scope_and_credit": "Mandal and Manna documented the gap in arXiv:2610.08599v1 §4.4; Manna, Mandal and Tura explicitly asked the determinant question in arXiv:2611.06981v1 Problem 14.6. The proposed explicit identities come from trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c, MandalMannaDQQuotientDeterminant.result. Wider publication priority remains unverified.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e77954735b402ed3e2df75b6e67f924965283f6be4f40446e2944c84db9f02f",
+  "repository": "lean4human/L4H-20261208-010602-C97A-CGraphDistanceSignlessLaplacianQuotientDeterminant",
+  "reviewer_operation": "site-review-j1xtqkkPC9JeRezZjxdYaO4EqjVKjAlTtetbUa0tRIU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Independently read both arXiv v1 primary sources, checked the frozen manuscript and Target.lean at the API-specified sourceRevision and verified its SHA-256. Definition 2.3 and Proposition 10.4 determine the distance entries; Theorem 10.5 and original Theorem 4.3 give exactly the column-weighted quotient. The full determinant clause is answered by the finite matching sum for every allowed even block count and positive block vector, including singletons and unequal sizes, using the actual transmissions. Both identities are polynomial identities. The matching representation is bijective by reverse edge indexing. Scalar recurrence and determinant reduction follow by a unit triangular congruence and expansion at the end of the path. All other clauses of Problem 14.6 concern separately meaningful problems. The fixed upstream theorem and solution adapter compiled independently with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679; proof axioms are propext, Classical.choice, Quot.sound.",
+  "source_digest": "572510cc266acd72b0abce9715b57eb26d70e512cb6ba6d11baee402c1b8230d",
+  "target_id": "proposition"
+}
