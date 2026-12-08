@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-010602-C97A-CGraphDistanceSignlessLaplacianQuotientDeterminant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=C(\\alpha_1,\\ldots,\\alpha_m)$ be a C-graph. Start with the edgeless graph on $\\alpha_1$ vertices and, at each step $i\\ge2$, take the complement of the disjoint union of the preceding graph and the clique $K_{\\alpha_i}$. Let $m\\ge2$ be even and let all block sizes $\\alpha_i$ be positive integers. Then $G$ is connected.\n\nThe distance signless Laplacian is $D^Q(G)=\\operatorname{diag}(\\operatorname{Tr})+D(G)$, where $D(G)$ is the distance matrix and $\\operatorname{Tr}(v)$ is the sum of the distances from $v$. Index the blocks by $1,\\ldots,m$. Set $c_i=1$ for odd $i$ and $c_i=2$ for even $i$, and write $r_i=3-c_i$. The common transmission in block $i$ is\n$$T_i=(\\alpha_i-1)c_i+\\sum_{j\\ne i}\\alpha_j r_{\\max(i,j)}.$$\nThe equitable quotient $Q_{D^Q}$ of Theorem 10.5 has diagonal entries $T_i+(\\alpha_i-1)c_i$ and off-diagonal entries $\\alpha_j r_{\\max(i,j)}$.\n\nGive a closed form for $\\det(xI_m-Q_{D^Q})$. The Lean target states the weighted path-matching formula and its continuant form. Put $b_i=(x-T_i+c_i)/\\alpha_i-c_i$, $d_m=b_m$, and for $i<m$ set $d_i=b_i+b_{i+1}+2r_{i+1}$ and $s_i=-b_{i+1}-r_{i+1}$. With $M$ ranging over all matchings of the path on $1,\\ldots,m$ and $V(M)$ the vertices covered by $M$, put\n$$W=\\sum_M\\prod_{\\{i,i+1\\}\\in M}(-s_i^2)\\prod_{j\\notin V(M)}d_j.$$\nThe identity is $\\det(xI_m-Q_{D^Q})=(\\prod_i\\alpha_i)W$, with $W=K_m$ for $K_0=1$, $K_1=d_1$ and $K_i=d_iK_{i-1}-s_{i-1}^2K_{i-2}$ for $2\\le i\\le m$.",
+          "title": "Closed form for the distance signless Laplacian quotient determinant of a C-graph",
+          "value": "Evaluating the quotient factor in block sizes completes the characteristic polynomial of the distance signless Laplacian via the local factors in Theorem 10.5."
+        },
+        "zh": {
+          "statement": "设 $G=C(\\alpha_1,\\ldots,\\alpha_m)$ 为 C-图。从 $\\alpha_1$ 个顶点的无边图开始，此后在第 $i\\ge2$ 步取前一步的图与完全图 $K_{\\alpha_i}$ 的不交并，再取补图。设块数 $m\\ge2$ 为偶数，且每个块大小 $\\alpha_i$ 均为正整数。此时 $G$ 连通。\n\n距离无符号拉普拉斯矩阵为 $D^Q(G)=\\operatorname{diag}(\\operatorname{Tr})+D(G)$，其中 $D(G)$ 是距离矩阵，$\\operatorname{Tr}(v)$ 是顶点 $v$ 到各顶点的距离之和。块按 $1,\\ldots,m$ 编号。令奇数位置的 $c_i=1$、偶数位置的 $c_i=2$，并记 $r_i=3-c_i$。第 $i$ 块各顶点的共同传输度为\n$$T_i=(\\alpha_i-1)c_i+\\sum_{j\\ne i}\\alpha_j r_{\\max(i,j)}.$$\n定理 10.5 的等价划分商矩阵 $Q_{D^Q}$ 的对角元为 $T_i+(\\alpha_i-1)c_i$，非对角元为 $\\alpha_j r_{\\max(i,j)}$。\n\n求 $\\det(xI_m-Q_{D^Q})$ 的闭式。Lean 目标给出路径匹配加权和及其递推形式。令 $b_i=(x-T_i+c_i)/\\alpha_i-c_i$、$d_m=b_m$，并对 $i<m$ 令 $d_i=b_i+b_{i+1}+2r_{i+1}$、$s_i=-b_{i+1}-r_{i+1}$。令 $M$ 遍历顶点 $1,\\ldots,m$ 组成的路径上的全部匹配，$V(M)$ 为 $M$ 覆盖的顶点集合，记\n$$W=\\sum_M\\prod_{\\{i,i+1\\}\\in M}(-s_i^2)\\prod_{j\\notin V(M)}d_j.$$\n待证恒等式为 $\\det(xI_m-Q_{D^Q})=(\\prod_i\\alpha_i)W$ 且 $W=K_m$，其中 $K_0=1$、$K_1=d_1$，且对 $2\\le i\\le m$ 有 $K_i=d_iK_{i-1}-s_{i-1}^2K_{i-2}$。",
+          "title": "C-图的距离无符号拉普拉斯商矩阵特征行列式闭式",
+          "value": "用块大小求出商矩阵因子后，与定理 10.5 的块内因子相乘，即得到距离无符号拉普拉斯矩阵的完整特征多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "arXiv:2611.06981v1, Open Problem 14.6, determinant clause, p. 23",
+        "path": "README.md",
+        "prior_credit": "Mandal and Manna gave the equitable quotient and the local-factor decomposition in Theorems 4.3 and 4.6 of arXiv:2610.08599v1. The trureturing declaration MandalMannaDQQuotientDeterminant.result at 5946c2135a8058501e3e5253290a7f766ae1443c proves the weighted matching sum and continuant identities for all block vectors in the determinant clause.",
+        "revision": "4a0041b97f412941830cb42ece3ea1a8073cc396",
+        "sha256": "572510cc266acd72b0abce9715b57eb26d70e512cb6ba6d11baee402c1b8230d"
+      },
+      "state": "preparing",
+      "target_digest": "bc53d985b78481daf00d4645c0e8ef20c03c1fa05bbc4f6f81584508f4856db9"
+    }
+  }
 }
