@@ -24,6 +24,30 @@
           "value": "用块大小求出商矩阵因子后，与定理 10.5 的块内因子相乘，即得到距离无符号拉普拉斯矩阵的完整特征多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "m=2 admits unequal block sizes and singletons; the empty matching and the single edge give d₁d₂−s₁². The final diagonal has no next block. The recurrence starts at sizes 0 and 1.",
+        "correspondence": {
+          "conclusion": "The determinant equals the block-size product times the weighted matching sum, and the same sum equals the continuant. This evaluates the full quotient determinant in the original domain.",
+          "correspondence": "The frozen English and Chinese text match the source construction, transmissions, quotient and closed-form formulas. The source-equivalence is mathematical via the stated quotient theorem. The proof adapter proves the frozen explicit-entry model by definitional equalities and the pinned upstream theorem.",
+          "definitions": "The graph construction and block distances yield T_i and Q entries; the Lean target encodes those entries directly, with zero-based parity and polynomial constants. Normalization, adjacent differences, matching weights and continuant are the explicit proposed closed form.",
+          "hypotheses": "Every even integer m ≥ 2 and every vector α : Fin m → ℕ with all entries positive. The indeterminate X in ℚ[X] represents arbitrary x as a polynomial identity.",
+          "reviewer": "site-review-j1xtqkkPC9JeRezZjxdYaO4EqjVKjAlTtetbUa0tRIU",
+          "scope": "The determinant clause of 14.6 alone is registered with its earlier equivalent gap. The spectral-bound, multiplicity, and ordinary distance clauses are separately scoped. The original versions leave this determinant open. The later formal solution receives separate credit.",
+          "source_statement": "Open Problem 14.6 in arXiv:2611.06981v1 p. 23 asks to give a closed form for det(xI−Q_DQ), the quotient in Theorem 10.5. Original §4.4 of arXiv:2610.08599v1 explicitly leaves that expansion open."
+        },
+        "dependencies": "arXiv:2611.06981v1 Definition 2.3, Proposition 10.4, Theorem 10.5 and Open Problem 14.6, with arXiv:2610.08599v1 Theorem 4.3 and §4.4 after Theorem 4.6; frozen polynomial/matrix model in Mathlib.",
+        "domains": "Every even integer m ≥ 2 and every vector α : Fin m → ℕ with all entries positive. The indeterminate X in ℚ[X] represents arbitrary x as a polynomial identity.",
+        "evidence": {
+          "audit_sha256": "5e81b1756b1ed8953e1bc9fa9d0af42090253a348542c8b3fe51e222149b0514",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e77954735b402ed3e2df75b6e67f924965283f6be4f40446e2944c84db9f02f"
+        },
+        "nonvacuity": "The graph construction always produces a connected graph for the stated domain: the last even block joins all earlier vertices. In particular α=(1,1) gives K₂ and α=(2,3) gives an unequal-block quotient.",
+        "preparer": "site-publication-4a0041b97f412941830cb42ece3ea1a8073cc396",
+        "reviewer": "site-review-j1xtqkkPC9JeRezZjxdYaO4EqjVKjAlTtetbUa0tRIU",
+        "source_sha256": "572510cc266acd72b0abce9715b57eb26d70e512cb6ba6d11baee402c1b8230d",
+        "target_digest": "bc53d985b78481daf00d4645c0e8ef20c03c1fa05bbc4f6f81584508f4856db9"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "4a0041b97f412941830cb42ece3ea1a8073cc396",
         "sha256": "572510cc266acd72b0abce9715b57eb26d70e512cb6ba6d11baee402c1b8230d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc53d985b78481daf00d4645c0e8ef20c03c1fa05bbc4f6f81584508f4856db9"
     }
   }
